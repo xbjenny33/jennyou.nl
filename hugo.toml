@@ -5,7 +5,7 @@ enableGitInfo = false
 
 [params]
   author = "Jenny"
-  description = "记录想法，也记录成长。"
+  description = "Growing, one note at a time."
 
 [markup.goldmark.renderer]
   unsafe = false
