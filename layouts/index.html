@@ -1,10 +1,12 @@
 {{ define "main" }}
+<h2 class="recent-essays">Recent essays</h2>
 <section class="post-list">
   {{ range where .Site.RegularPages "Section" "posts" }}
   <article>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p class="dates">Published {{ .Date.Format "2006-01-02" }}{{ if ne .Lastmod .Date }} · Updated {{ .Lastmod.Format "2006-01-02" }}{{ end }}</p>
-    <p>{{ .Summary }}</p>
+    <p class="excerpt">{{ .Summary | plainify | truncate 200 }}</p>
+    <p class="continue-reading"><a href="{{ .RelPermalink }}">Continue reading →</a></p>
   </article>
   {{ end }}
 </section>
