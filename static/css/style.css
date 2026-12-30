@@ -24,3 +24,4 @@ footer a:hover { color:var(--accent); }
 .content th { font-weight:600; }
 .content a { color:var(--accent); }
 .katex-display { overflow-x:auto; padding:8px 0; }
+.copyright-note{color:#86868b;font-size:0.85rem;margin-top:3rem}
