@@ -1,6 +1,6 @@
 baseURL = "https://jennyou.nl/"
 languageCode = "zh-CN"
-title = "Jenny's Notes"
+title = "Jenny's Digital Garden"
 enableGitInfo = false
 
 [params]
