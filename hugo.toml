@@ -1,5 +1,5 @@
 baseURL = "https://jennyou.nl/"
-languageCode = "zh-CN"
+languageCode = "en"
 title = "Jenny's Digital Garden"
 enableGitInfo = false
 
@@ -9,3 +9,10 @@ enableGitInfo = false
 
 [markup.goldmark.renderer]
   unsafe = false
+
+
+
+
+
+
+
