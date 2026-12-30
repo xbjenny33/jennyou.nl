@@ -3,7 +3,7 @@
 body { margin:0 auto; max-width:680px; padding:96px 24px 48px; background:var(--bg); color:var(--text); font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
 a { color:inherit; text-decoration:none; }
 a:hover { color:var(--accent); }
-.site-header { text-align:center; padding-bottom:56px; margin-bottom:8px; }
+.site-header { text-align:left; padding-bottom:56px; margin-bottom:8px; }
 .site-title { font-size:48px; font-weight:700; letter-spacing:-0.02em; line-height:1.1; }
 .site-header p { color:var(--muted); font-size:19px; margin:14px 0 0; font-weight:400; }
 .post-list article { padding:28px 0; border-bottom:1px solid var(--line); }
@@ -14,7 +14,7 @@ a:hover { color:var(--accent); }
 .content { font-size:18px; line-height:1.8; margin-top:36px; }
 .content img { max-width:100%; height:auto; border-radius:12px; }
 .back { margin-top:56px; color:var(--accent); }
-footer { margin-top:80px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:center; }
+footer { margin-top:80px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:left; }
 footer a { color:var(--muted); }
 footer a:hover { color:var(--accent); }
 @media (max-width:600px) { body{padding:56px 20px 40px} .site-title{font-size:34px} .site-header p{font-size:17px} .post h1{font-size:30px} .content{font-size:17px} }
