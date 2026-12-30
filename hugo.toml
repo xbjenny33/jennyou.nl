@@ -1,0 +1,11 @@
+baseURL = "https://jennyou.nl/"
+languageCode = "zh-CN"
+title = "Jenny's Notes"
+enableGitInfo = false
+
+[params]
+  author = "Jenny"
+  description = "记录想法，也记录成长。"
+
+[markup.goldmark.renderer]
+  unsafe = false

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="post-list">
+  {{ range where .Site.RegularPages "Section" "posts" }}
+  <article>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="dates">发布于 {{ .Date.Format "2006-01-02" }}{{ if ne .Lastmod .Date }} · 最后编辑于 {{ .Lastmod.Format "2006-01-02" }}{{ end }}</p>
+    <p>{{ .Summary }}</p>
+  </article>
+  {{ end }}
+</section>
+{{ end }}

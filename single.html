@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  <p class="dates">发布于 {{ .Date.Format "2006-01-02" }}{{ if ne .Lastmod .Date }} · 最后编辑于 {{ .Lastmod.Format "2006-01-02" }}{{ end }}</p>
+  <div class="content">{{ .Content }}</div>
+  <p class="back"><a href="{{ .Site.Home.RelPermalink }}">← 返回文章列表</a></p>
+</article>
+{{ end }}
