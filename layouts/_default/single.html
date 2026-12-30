@@ -1,12 +1,12 @@
 {{ define "main" }}
+<p class="back-link"><a href="{{ .Site.Home.RelPermalink }}">← Back to all notes</a></p>
 <article class="post">
   <h1>{{ .Title }}</h1>
   <p class="dates">Published {{ .Date.Format "2006-01-02" }}{{ if ne .Lastmod .Date }} · Updated {{ .Lastmod.Format "2006-01-02" }}{{ end }}</p>
   <div class="content">{{ .Content }}</div>
   <p class="copyright-note">© {{ .Date.Year }} Jenny Ou. All rights reserved.</p>
-  <p class="back"><a href="{{ .Site.Home.RelPermalink }}">← All notes</a></p>
 </article>
 <script type="application/ld+json">
-{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "author" (dict "@type" "Person" "name" "Jenny Ou") "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink | jsonify | safeJS }}
+{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "author" (dict "@type" "Person" "name" "Jenny Ou") "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") | jsonify | safeJS }}
 </script>
 {{ end }}
