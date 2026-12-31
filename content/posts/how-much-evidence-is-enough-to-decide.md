@@ -25,7 +25,7 @@ Collecting more evidence should therefore not be treated as a neutral stage that
 
 Let \(\theta\) denote an unknown state of the world, \(A\) the feasible set of actions, and \(I\) the evidence currently available. For a given action \(a\), let \(U(a, \theta)\) denote its payoff when the state is \(\theta\). Given evidence \(I\), a decision-maker who maximises expected payoff chooses
 
-$$a^*(I)=\arg\max_a E[U(a,\theta)\mid I]$$
+\[a^*(I)=\arg\max_a E[U(a,\theta)\mid I]\]
 
 New evidence matters only insofar as it can change the chosen action or improve the expected outcome enough to justify its cost. Evidence that leaves every relevant decision unchanged may reduce uncertainty, but it creates no decision value.
 
@@ -33,13 +33,13 @@ New evidence matters only insofar as it can change the chosen action or improve 
 
 VOI, the value of information, asks how much better a decision becomes when additional evidence \(X\) is obtained before acting. Schematically,
 
-$$\mathrm{VOI}(X)=E_{X\mid I}\left[\max_a E[U(a,\theta)\mid I,X]\right]-\max_a E[U(a,\theta)\mid I]$$
+\[\mathrm{VOI}(X)=E_{X\mid I}\left[\max_a E[U(a,\theta)\mid I,X]\right]-\max_a E[U(a,\theta)\mid I]\]
 
 The first term is the expected value of deciding after seeing \(X\); the second is the value of deciding with current evidence \(I\). Their difference is the gross decision value of \(X\), before subtracting the cost of acquiring it.
 
 MRAP asks a complementary question: given scarce resources, which use of the next unit of resource creates the greatest net marginal value? If \(j\) indexes competing uses and \(\mathrm{NMV}_j\) denotes the net marginal value of use \(j\), resources should flow toward
 
-$$j^*=\arg\max_j \{\text{expected net marginal value of use } j\}$$
+\[j^*=\arg\max_j \{\text{expected net marginal value of use } j\}\]
 
 > The unifying point of VOI + MRAP: acquiring evidence is not preparation that occurs before resource allocation; it is itself a resource allocation. VOI measures the decision value created by spending resources on learning, while MRAP asks whether that value exceeds the best alternative use of the same resources.
 
@@ -47,13 +47,13 @@ $$j^*=\arg\max_j \{\text{expected net marginal value of use } j\}$$
 
 If evidence acquisition is considered in isolation, the familiar marginal principle provides a natural stopping point. Let \(\mathrm{MB}_E\) be the marginal benefit of further evidence and \(\mathrm{MC}_E\) its direct marginal cost. As long as \(\mathrm{MB}_E > \mathrm{MC}_E\), another unit of evidence has positive net marginal value; at an interior optimum one may write \(\mathrm{MB}_E = \mathrm{MC}_E\).
 
-$$\mathrm{MB}_E > \mathrm{MC}_E \to \text{continue}; \quad \mathrm{MB}_E = \mathrm{MC}_E \to \text{standalone marginal stopping point}$$
+\[\mathrm{MB}_E > \mathrm{MC}_E \to \text{continue}; \quad \mathrm{MB}_E = \mathrm{MC}_E \to \text{standalone marginal stopping point}\]
 
 That condition is not sufficient for optimal allocation under scarce resources. Further research may still have positive net value while being dominated by another use of the same resource. If another hour of research is worth 10 units but immediate action elsewhere is worth 30 units, research is not worthless; it is simply no longer the best allocation.
 
 Define the net marginal value of evidence as \(\mathrm{NMV}_E = \mathrm{MVOI}_E - \mathrm{MC}_E\), and that of each alternative activity \(i\) as \(\mathrm{NMV}_i\).
 
-$$\text{Continue evidence acquisition while: } \mathrm{NMV}_E > \max_i \mathrm{NMV}_i$$
+\[\text{Continue evidence acquisition while: } \mathrm{NMV}_E > \max_i \mathrm{NMV}_i\]
 
 ## 06 When Is Evidence Enough?
 
@@ -61,7 +61,7 @@ The title can now be answered directly. Evidence is not 'enough' because uncerta
 
 > Evidence is enough when the next unit of resource is more valuable elsewhere than in acquiring further evidence.
 
-$$\text{Stop when: } \mathrm{NMV}_E < \max_i \mathrm{NMV}_i$$
+\[\text{Stop when: } \mathrm{NMV}_E < \max_i \mathrm{NMV}_i\]
 
 Direct incremental costs are included in each net marginal value; the opportunity cost of acquiring evidence is represented by comparison with the best alternative. Equality, \(\mathrm{NMV}_E = \max_i \mathrm{NMV}_i\), marks indifference at the margin rather than a universal confidence threshold.
 
