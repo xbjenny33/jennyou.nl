@@ -7,7 +7,7 @@
   <meta name="description" content="{{ .Site.Params.description }}">
   <meta name="author" content="Jenny Ou">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ "css/style.css?v=4" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css?v=5" | relURL }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 <body>
@@ -39,8 +39,8 @@
     <g class="stage s3"><path d="M32 39C32 29 32 20 32 13" fill="none" stroke="#2da44e" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="19" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(-32 19 24)"/><ellipse cx="45" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(32 45 24)"/><ellipse cx="22" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(-28 22 14)"/><ellipse cx="42" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(28 42 14)"/><ellipse cx="32" cy="9" rx="7" ry="5" fill="#5ad97a"/><ellipse cx="26" cy="11" rx="4" ry="2" fill="#fff" opacity=".4" transform="rotate(-30 26 11)"/></g>
     <g class="stage s4"><path d="M32 39C32 29 32 20 32 13" fill="none" stroke="#2da44e" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="19" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(-32 19 24)"/><ellipse cx="45" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(32 45 24)"/><ellipse cx="22" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(-28 22 14)"/><ellipse cx="42" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(28 42 14)"/><ellipse cx="32" cy="9" rx="7" ry="5" fill="#5ad97a"/><g fill="#ffb7d5"><circle cx="18" cy="17" r="3.4"/><circle cx="46" cy="17" r="3.4"/><circle cx="32" cy="6" r="3.6"/><circle cx="25" cy="25" r="3"/><circle cx="40" cy="25" r="3"/></g><g fill="#ff6fa5"><circle cx="18" cy="17" r="1.4"/><circle cx="46" cy="17" r="1.4"/><circle cx="32" cy="6" r="1.5"/><circle cx="25" cy="25" r="1.2"/><circle cx="40" cy="25" r="1.2"/></g></g>
     <ellipse cx="32" cy="40" rx="14" ry="3.6" fill="#8a5a3b"/>
-    <path d="M19 41h26l-2.6 15.2A4 4 0 0 1 38.5 59.5h-13a4 4 0 0 1-3.9-3.3z" fill="url(#plant-pot)"/>
-    <rect x="16.5" y="36.5" width="31" height="7" rx="3.5" fill="#ffffff"/>
+    <path d="M19 41h26l-2.6 15.2A4 4 0 0 1 38.5 59.5h-13a4 4 0 0 1-3.9-3.3z" fill="url(#plant-pot)" stroke="#d8d8de"/>
+    <rect x="16.5" y="36.5" width="31" height="7" rx="3.5" fill="#ffffff" stroke="#d8d8de"/>
     <ellipse cx="25" cy="50" rx="3" ry="6" fill="#fff" opacity=".55"/>
   </svg>
   <span class="plant-label">Watered … times</span>
@@ -51,7 +51,7 @@
   var label = button.querySelector('.plant-label');
   var count = 0, busy = false, justWatered = false;
   var last = 0;
-  try { last = +localStorage.getItem('jennyou-plant-last-watered') || 0; } catch (e) {}
+  try { localStorage.removeItem('jennyou-plant-last-watered'); last = +localStorage.getItem('jennyou-plant-last-watered-v2') || 0; } catch (e) {}
   var done = Date.now() - last < 30 * 24 * 60 * 60 * 1000;
   if (done) button.classList.add('watered');
   function stage(n) { return n === 0 ? 0 : n < 10 ? 1 : n < 50 ? 2 : n < 200 ? 3 : 4; }
@@ -67,20 +67,20 @@
       button.setAttribute('aria-label', 'Click to water the plant. Watered ' + count + ' times.');
     }
   }
-  fetch('https://abacus.jasoncameron.dev/get/jennyou.nl/waterings')
+  fetch('https://abacus.jasoncameron.dev/get/jennyou.nl/waterings-v2')
     .then(function (r) { return r.status === 404 ? { value: 0 } : r.json(); })
     .then(function (d) { count = d.value || 0; show(); })
     .catch(show);
   button.addEventListener('click', function () {
     if (done || busy) { show(); return; }
     busy = true;
-    fetch('https://abacus.jasoncameron.dev/hit/jennyou.nl/waterings')
+    fetch('https://abacus.jasoncameron.dev/hit/jennyou.nl/waterings-v2')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         count = d.value;
         done = true;
         justWatered = true;
-        try { localStorage.setItem('jennyou-plant-last-watered', String(Date.now())); } catch (e) {}
+        try { localStorage.setItem('jennyou-plant-last-watered-v2', String(Date.now())); } catch (e) {}
         button.classList.add('watered', 'watering');
         show();
         setTimeout(function () { button.classList.remove('watering'); }, 800);
