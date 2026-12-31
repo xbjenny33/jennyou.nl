@@ -49,14 +49,18 @@
 (function () {
   var button = document.getElementById('plant-widget');
   var label = button.querySelector('.plant-label');
-  var count = 0, done = false, busy = false;
+  var count = 0, busy = false, justWatered = false;
+  var last = 0;
+  try { last = +localStorage.getItem('jennyou-plant-last-watered') || 0; } catch (e) {}
+  var done = Date.now() - last < 30 * 24 * 60 * 60 * 1000;
+  if (done) button.classList.add('watered');
   function stage(n) { return n === 0 ? 0 : n < 10 ? 1 : n < 50 ? 2 : n < 200 ? 3 : 4; }
   function show() {
     button.dataset.stage = stage(count);
     if (done) {
-      label.textContent = 'Thanks for watering · ' + count;
-      button.dataset.tooltip = 'Thanks for watering';
-      button.setAttribute('aria-label', 'Thanks for watering. Watered ' + count + ' times.');
+      label.textContent = justWatered ? 'Thanks for watering · ' + count : 'Watered ' + count + ' times';
+      button.dataset.tooltip = 'Come back next month to water again 🌱';
+      button.setAttribute('aria-label', 'Come back next month to water again. Watered ' + count + ' times.');
     } else {
       label.textContent = 'Watered ' + count + ' times';
       button.dataset.tooltip = 'Click to water the plant';
@@ -68,13 +72,15 @@
     .then(function (d) { count = d.value || 0; show(); })
     .catch(show);
   button.addEventListener('click', function () {
-    if (done || busy) return;
+    if (done || busy) { show(); return; }
     busy = true;
     fetch('https://abacus.jasoncameron.dev/hit/jennyou.nl/waterings')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         count = d.value;
         done = true;
+        justWatered = true;
+        try { localStorage.setItem('jennyou-plant-last-watered', String(Date.now())); } catch (e) {}
         button.classList.add('watered', 'watering');
         show();
         setTimeout(function () { button.classList.remove('watering'); }, 800);
