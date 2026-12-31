@@ -51,7 +51,7 @@
   var button = document.getElementById('plant-widget');
   var label = button.querySelector('.plant-label');
   var message = button.querySelector('.plant-message');
-  var count = 0, busy = false, justWatered = false, clickedAgain = false;
+  var count = 0, busy = false, justWatered = false, clickedAgain = false, messageTimer = null;
   var last = 0;
   try { localStorage.removeItem('jennyou-plant-last-watered'); last = +localStorage.getItem('jennyou-plant-last-watered-v2') || 0; } catch (e) {}
   var done = Date.now() - last < 30 * 24 * 60 * 60 * 1000;
@@ -60,12 +60,16 @@
   function show() {
     button.dataset.stage = stage(count);
     label.textContent = 'Watered ' + count + ' times';
-    if (justWatered) {
-      message.textContent = 'Thanks for watering';
+    if (messageTimer) { clearTimeout(messageTimer); messageTimer = null; }
+    if (justWatered || clickedAgain) {
+      message.textContent = justWatered ? 'Thanks for watering' : 'Come back next month to water again';
       message.classList.add('show');
-    } else if (clickedAgain) {
-      message.textContent = 'Come back next month to water again';
-      message.classList.add('show');
+      messageTimer = setTimeout(function () {
+        message.classList.remove('show');
+        justWatered = false;
+        clickedAgain = false;
+        messageTimer = null;
+      }, 3000);
     } else {
       message.textContent = '';
       message.classList.remove('show');
