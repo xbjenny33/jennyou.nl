@@ -9,6 +9,7 @@ a:hover { color:var(--accent); }
 .site-header p { color:var(--muted); font-size:1rem; margin:12px 0 0; font-weight:400; }
 .recent-essays { font-family:Georgia, "Times New Roman", Times, serif; font-style:italic; font-weight:400; color:#6e6e73; letter-spacing:0.04em; font-size:1.25rem; line-height:1.35; margin:16px 0 8px; text-align:left; }
 .post-list article { padding:24px 0; border-bottom:1px solid var(--line); }
+.post-list article:last-child { border-bottom:none; padding-bottom:0; }
 .post-list h2 { margin:0 0 6px; font-size:1.15rem; font-weight:600; letter-spacing:-0.01em; line-height:1.35; }
 .post-list p { color:#424245; margin:8px 0 0; }
 .post-list .excerpt { font-size:0.98rem; line-height:1.65; }
@@ -17,13 +18,14 @@ a:hover { color:var(--accent); }
 .dates { color:var(--muted); margin:0; font-size:0.85rem; }
 .back-link { margin:0 0 36px; font-size:0.95rem; text-align:left; }
 .back-link a { color:var(--accent); }
-.post h1 { font-size:clamp(1.6rem, 5.5vw, 2.2rem); font-weight:700; letter-spacing:-0.02em; line-height:1.2; margin:0 0 10px; }
-.content { font-size:1.05rem; line-height:1.7; margin-top:32px; }
+.post h1 { font-family:Georgia, 'Times New Roman', Times, serif; font-size:clamp(1.6rem, 5.5vw, 2.2rem); font-weight:700; letter-spacing:-0.02em; line-height:1.2; margin:0 0 10px; }
+.content { font-family:Georgia, 'Times New Roman', Times, serif; font-size:1.05rem; line-height:1.75; margin-top:32px; }
 .content img { max-width:100%; height:auto; border-radius:12px; }
 .back { margin-top:56px; color:var(--accent); }
 footer { margin-top:72px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); text-align:left; }
 footer a { color:inherit; text-decoration:none; }
 footer a:hover { color:inherit; text-decoration:underline; }
+.content h2, .content h3, .content h4 { font-family:Georgia, 'Times New Roman', Times, serif; }
 .content h2 { font-size:1.45rem; font-weight:700; letter-spacing:-0.01em; margin:44px 0 14px; }
 .content table { width:100%; border-collapse:collapse; font-size:0.92rem; margin:28px 0; }
 .content th, .content td { text-align:left; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
@@ -39,10 +41,11 @@ footer a:hover { color:inherit; text-decoration:underline; }
   .site-header p { font-size:0.95rem; }
   .recent-essays { font-size:1.15rem; margin:12px 0 4px; }
   .post-list article { padding:20px 0; }
+  .post-list article:last-child { padding-bottom:0; }
   .post-list h2 { font-size:1.08rem; }
   .post-list .excerpt { font-size:0.95rem; line-height:1.65; }
   .post h1 { font-size:clamp(1.6rem, 5.5vw, 2.2rem); }
-  .content { font-size:1rem; line-height:1.7; margin-top:28px; }
+  .content { font-size:1rem; line-height:1.75; margin-top:28px; }
   .content h2 { font-size:1.3rem; margin:36px 0 12px; }
   .back-link { margin-bottom:28px; }
 }
