@@ -1,5 +1,5 @@
 ---
-title: "Energy, Inertia and the Cognitive Engagement"
+title: "Energy, Inertia and Cognitive Engagement"
 date: 2026-12-30
 lastmod: 2026-12-30
 draft: false
