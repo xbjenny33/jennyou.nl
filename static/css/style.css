@@ -31,7 +31,9 @@ footer a:hover { color:inherit; text-decoration:underline; }
 .content th, .content td { text-align:left; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
 .content th { font-weight:600; }
 .content a { color:var(--accent); }
-.katex-display { overflow-x:auto; padding:8px 0; }
+.katex-display { font-size:1.05em; text-align:center; overflow-x:auto; overflow-y:hidden; padding:8px 0; }
+.katex-display .katex { font-size:1em; }
+.content blockquote { margin:1.5em 0; padding-left:1em; border-left:3px solid var(--line); text-align:left; }
 .copyright-note { color:#86868b; font-size:0.85rem; margin-top:3rem; }
 @media (max-width:600px) {
   body { font-size:16px; padding:48px 20px 40px; }
