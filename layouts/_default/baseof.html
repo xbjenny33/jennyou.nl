@@ -13,7 +13,7 @@
 <body>
 {{ if .IsHome }}
 <header class="site-header">
-  <a class="site-title" href="{{ .Site.Home.RelPermalink }}"><img src="/favicon.svg" alt="" class="site-logo"><span>{{ .Site.Title }}</span></a>
+  <div class="site-title"><img src="/favicon.svg" alt="" class="site-logo"><span>{{ .Site.Title }}</span></div>
   <p>{{ .Site.Params.description }}</p>
 </header>
 {{ else if ne .Kind "page" }}
@@ -25,7 +25,7 @@
 <main>
   {{ block "main" . }}{{ end }}
 </main>
-<footer>© {{ now.Year }} Jenny Ou. All rights reserved.</footer>
+<footer><a href="/copyright/">© {{ now.Year }} Jenny Ou. All rights reserved.</a></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
 <script data-goatcounter="https://jennyou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
