@@ -7,7 +7,7 @@
   <meta name="description" content="{{ .Site.Params.description }}">
   <meta name="author" content="Jenny Ou">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ "css/style.css?v=2" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/style.css?v=3" | relURL }}">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 <body>
@@ -26,6 +26,64 @@
   {{ block "main" . }}{{ end }}
 </main>
 <footer><a href="/copyright/">© {{ now.Year }} Jenny Ou. All rights reserved.</a></footer>
+<button type="button" id="plant-widget" class="plant-widget" data-stage="0" data-tooltip="Click to water the plant" aria-label="Click to water the plant">
+  <span class="plant-drop" aria-hidden="true"></span>
+  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="plant-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee787"/><stop offset="1" stop-color="#1f9d4d"/></linearGradient>
+      <linearGradient id="plant-pot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8e8ed"/></linearGradient>
+    </defs>
+    <g class="stage s0"><ellipse cx="32" cy="34" rx="4.5" ry="5.5" fill="#a9744f" transform="rotate(-14 32 34)"/><ellipse cx="30.5" cy="32" rx="1.4" ry="2.2" fill="#d9b48f" opacity=".8" transform="rotate(-14 30.5 32)"/></g>
+    <g class="stage s1"><path d="M32 39C32 32 32 27 32 23" fill="none" stroke="#2da44e" stroke-width="3" stroke-linecap="round"/><path d="M32 25C25 25 19 20 18 12c8 0 14 5 14 13z" fill="url(#plant-leaf)"/><path d="M32 25c7 0 13-5 14-13-8 0-14 5-14 13z" fill="url(#plant-leaf)"/><ellipse cx="24" cy="16" rx="4" ry="2" fill="#fff" opacity=".35" transform="rotate(-35 24 16)"/></g>
+    <g class="stage s2"><path d="M32 39C32 30 32 22 32 16" fill="none" stroke="#2da44e" stroke-width="3.2" stroke-linecap="round"/><path d="M32 27c-8 0-14-5-15-13 8 0 15 5 15 13z" fill="url(#plant-leaf)"/><path d="M32 27c8 0 14-5 15-13-8 0-15 5-15 13z" fill="url(#plant-leaf)"/><path d="M32 19c-6 0-10-4-11-10 6 0 11 4 11 10z" fill="#34c759"/><path d="M32 19c6 0 10-4 11-10-6 0-11 4-11 10z" fill="#34c759"/><ellipse cx="24" cy="17" rx="4" ry="2" fill="#fff" opacity=".35" transform="rotate(-35 24 17)"/></g>
+    <g class="stage s3"><path d="M32 39C32 29 32 20 32 13" fill="none" stroke="#2da44e" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="19" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(-32 19 24)"/><ellipse cx="45" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(32 45 24)"/><ellipse cx="22" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(-28 22 14)"/><ellipse cx="42" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(28 42 14)"/><ellipse cx="32" cy="9" rx="7" ry="5" fill="#5ad97a"/><ellipse cx="26" cy="11" rx="4" ry="2" fill="#fff" opacity=".4" transform="rotate(-30 26 11)"/></g>
+    <g class="stage s4"><path d="M32 39C32 29 32 20 32 13" fill="none" stroke="#2da44e" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="19" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(-32 19 24)"/><ellipse cx="45" cy="24" rx="9" ry="6" fill="url(#plant-leaf)" transform="rotate(32 45 24)"/><ellipse cx="22" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(-28 22 14)"/><ellipse cx="42" cy="14" rx="8" ry="5.5" fill="#34c759" transform="rotate(28 42 14)"/><ellipse cx="32" cy="9" rx="7" ry="5" fill="#5ad97a"/><g fill="#ffb7d5"><circle cx="18" cy="17" r="3.4"/><circle cx="46" cy="17" r="3.4"/><circle cx="32" cy="6" r="3.6"/><circle cx="25" cy="25" r="3"/><circle cx="40" cy="25" r="3"/></g><g fill="#ff6fa5"><circle cx="18" cy="17" r="1.4"/><circle cx="46" cy="17" r="1.4"/><circle cx="32" cy="6" r="1.5"/><circle cx="25" cy="25" r="1.2"/><circle cx="40" cy="25" r="1.2"/></g></g>
+    <ellipse cx="32" cy="40" rx="14" ry="3.6" fill="#8a5a3b"/>
+    <path d="M19 41h26l-2.6 15.2A4 4 0 0 1 38.5 59.5h-13a4 4 0 0 1-3.9-3.3z" fill="url(#plant-pot)"/>
+    <rect x="16.5" y="36.5" width="31" height="7" rx="3.5" fill="#ffffff"/>
+    <ellipse cx="25" cy="50" rx="3" ry="6" fill="#fff" opacity=".55"/>
+  </svg>
+  <span class="plant-label">Watered … times</span>
+</button>
+<script>
+(function () {
+  var button = document.getElementById('plant-widget');
+  var label = button.querySelector('.plant-label');
+  var count = 0, done = false, busy = false;
+  function stage(n) { return n === 0 ? 0 : n < 10 ? 1 : n < 50 ? 2 : n < 200 ? 3 : 4; }
+  function show() {
+    button.dataset.stage = stage(count);
+    if (done) {
+      label.textContent = 'Thanks for watering · ' + count;
+      button.dataset.tooltip = 'Thanks for watering';
+      button.setAttribute('aria-label', 'Thanks for watering. Watered ' + count + ' times.');
+    } else {
+      label.textContent = 'Watered ' + count + ' times';
+      button.dataset.tooltip = 'Click to water the plant';
+      button.setAttribute('aria-label', 'Click to water the plant. Watered ' + count + ' times.');
+    }
+  }
+  fetch('https://abacus.jasoncameron.dev/get/jennyou.nl/waterings')
+    .then(function (r) { return r.status === 404 ? { value: 0 } : r.json(); })
+    .then(function (d) { count = d.value || 0; show(); })
+    .catch(show);
+  button.addEventListener('click', function () {
+    if (done || busy) return;
+    busy = true;
+    fetch('https://abacus.jasoncameron.dev/hit/jennyou.nl/waterings')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        count = d.value;
+        done = true;
+        button.classList.add('watered', 'watering');
+        show();
+        setTimeout(function () { button.classList.remove('watering'); }, 800);
+      })
+      .catch(function () {})
+      .finally(function () { busy = false; });
+  });
+})();
+</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
 <script data-goatcounter="https://jennyou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
