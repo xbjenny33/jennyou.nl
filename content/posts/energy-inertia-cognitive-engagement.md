@@ -3,6 +3,7 @@ title: "Energy, Inertia and Cognitive Engagement"
 date: 2026-12-30
 lastmod: 2026-12-30
 draft: false
+description: "Laziness may be less about a lack of energy and more about the difficulty of overcoming inertia."
 ---
 
 ## 01 The Physics of Laziness
