@@ -1,7 +1,7 @@
 ---
 title: "Non-Ergodicity and the Finitude of Time"
-date: 2026-12-31
-lastmod: 2026-12-31
+date: 2026-12-31T13:47:00+01:00
+lastmod: 2026-12-31T13:47:00+01:00
 description: "How do we explore an uncertain world when our time is finite and our choices can be irreversible?"
 draft: false
 ---
