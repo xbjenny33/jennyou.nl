@@ -2,6 +2,7 @@
 title: "How Much Evidence Is Enough to Decide?"
 date: 2026-12-31
 lastmod: 2026-12-31
+description: "The problem is not how much uncertainty remains, but whether reducing it further is worth the cost."
 draft: false
 ---
 
